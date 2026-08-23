@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
@@ -14,410 +13,345 @@
 <style>
 
 *{
-margin:0;
-padding:0;
-box-sizing:border-box;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
 html{
-height:100%;
-background:#102944;
-overflow-x:hidden;
+    height:100%;
+    background:#102944;
+    overflow-x:hidden;
 }
 
 body{
-min-height:100vh;
-min-height:100dvh;
+    min-height:100vh;
+    min-height:100dvh;
 
-font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
 
-background:
-radial-gradient(
-circle at top,
-#163865,
-#0f2744 40%,
-#102944 100%
-);
+    background:
+    radial-gradient(
+        circle at top,
+        #163865,
+        #0f2744 40%,
+        #102944 100%
+    );
 
-color:white;
+    color:white;
 
-overflow-x:hidden;
+    overflow-x:hidden;
 
-padding:
-max(25px, env(safe-area-inset-top))
-25px
-max(25px, env(safe-area-inset-bottom))
-25px;
-
+    padding:
+        max(25px, env(safe-area-inset-top))
+        25px
+        max(25px, env(safe-area-inset-bottom))
+        25px;
 }
 
 .container{
-width:100%;
-max-width:1100px;
-margin:0 auto;
+    width:100%;
+    max-width:1100px;
+    margin:0 auto;
 }
 
 .header-card{
+    background:rgba(255,255,255,0.08);
 
-background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
 
-backdrop-filter:blur(12px);
--webkit-backdrop-filter:blur(12px);
+    border-radius:35px;
 
-border-radius:35px;
+    padding:50px 40px;
 
-padding:50px 40px;
+    text-align:center;
 
-text-align:center;
+    box-shadow:
+    0 20px 60px rgba(0,0,0,.25);
 
-box-shadow:
-0 20px 60px rgba(0,0,0,.25);
-
-margin-bottom:40px;
-
+    margin-bottom:40px;
 }
 
 .title{
-
-font-size:clamp(2.4rem,6vw,4.5rem);
-
-font-weight:700;
-
-line-height:1.15;
-
-margin-bottom:25px;
-
+    font-size:clamp(2.4rem,6vw,4.5rem);
+    font-weight:700;
+    line-height:1.15;
+    margin-bottom:25px;
 }
 
 .copy-btn{
+    border:none;
+    background:#1ea9eb;
+    color:white;
 
-border:none;
+    padding:15px 32px;
 
-background:#1ea9eb;
+    border-radius:18px;
 
-color:white;
+    font-size:1rem;
+    font-weight:600;
 
-padding:15px 32px;
+    cursor:pointer;
 
-border-radius:18px;
-
-font-size:1rem;
-
-font-weight:600;
-
-cursor:pointer;
-
-transition:.3s;
-
+    transition:.3s;
 }
 
 .copy-btn:hover{
-
-background:#0c98db;
-
-transform:translateY(-3px);
-
+    background:#0c98db;
+    transform:translateY(-3px);
 }
 
 .info{
-
-margin-top:30px;
-
-font-size:1.15rem;
-
-line-height:1.6;
-
-opacity:.95;
-
+    margin-top:30px;
+    font-size:1.15rem;
+    line-height:1.6;
+    opacity:.95;
 }
 
 .links{
-
-display:grid;
-
-grid-template-columns:repeat(3,1fr);
-
-gap:25px;
-
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
 }
 
 .track-btn{
+    min-height:220px;
 
-min-height:220px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
 
-display:flex;
+    text-decoration:none;
+    color:white;
 
-flex-direction:column;
+    font-size:1.2rem;
+    font-weight:700;
 
-justify-content:center;
+    border-radius:35px;
 
-align-items:center;
+    position:relative;
+    overflow:hidden;
 
-text-decoration:none;
+    transition:.35s;
 
-color:white;
-
-font-size:1.2rem;
-
-font-weight:700;
-
-border-radius:35px;
-
-position:relative;
-
-overflow:hidden;
-
-transition:.35s;
-
-box-shadow:
-0 15px 50px rgba(0,0,0,.25);
-
+    box-shadow:
+    0 15px 50px rgba(0,0,0,.25);
 }
 
 .track-btn:hover{
-
-transform:
-translateY(-10px)
-scale(1.02);
-
+    transform:
+    translateY(-10px)
+    scale(1.02);
 }
 
 .track-btn::before{
+    content:"";
 
-content:"";
+    position:absolute;
 
-position:absolute;
+    top:0;
+    left:-100%;
 
-top:0;
-left:-100%;
+    width:100%;
+    height:100%;
 
-width:100%;
-height:100%;
+    background:
+    linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.15),
+        transparent
+    );
 
-background:
-linear-gradient(
-90deg,
-transparent,
-rgba(255,255,255,.15),
-transparent
-);
-
-transition:.8s;
-
+    transition:.8s;
 }
 
 .track-btn:hover::before{
-left:100%;
+    left:100%;
 }
 
 .icon{
-
-font-size:3rem;
-
-margin-bottom:25px;
-
+    font-size:3rem;
+    margin-bottom:25px;
 }
 
 .marine{
-
-background:
-linear-gradient(
-135deg,
-#ff6a00,
-#d9480f
-);
-
+    background:
+    linear-gradient(
+        135deg,
+        #ff6a00,
+        #d9480f
+    );
 }
 
 .vessel{
-
-background:
-linear-gradient(
-135deg,
-#4169ff,
-#2543b8
-);
-
+    background:
+    linear-gradient(
+        135deg,
+        #4169ff,
+        #2543b8
+    );
 }
 
 .live{
-
-background:
-linear-gradient(
-135deg,
-#25c75a,
-#179147
-);
-
+    background:
+    linear-gradient(
+        135deg,
+        #25c75a,
+        #179147
+    );
 }
 
 .footer{
 
-margin-top:45px;
+    margin-top:45px;
 
-text-align:center;
+    text-align:center;
 
-font-size:1rem;
+    font-size:1rem;
 
-color:white;
+    color:white;
 
-padding-bottom:10px;
-
+    padding-bottom:15px;
 }
 
 .footer-link{
 
-color:#ff6b4a;
+    color:#ff6b4a;
 
-text-decoration:none;
+    text-decoration:none;
 
-font-weight:600;
+    font-weight:600;
 
-transition:.25s ease;
-
+    transition:.25s ease;
 }
 
 .footer-link:hover{
 
-color:#ff904d;
+    color:#ff9a57;
 
-text-shadow:
-0 0 15px rgba(255,144,77,.7);
-
+    text-shadow:
+    0 0 15px rgba(255,154,87,.7);
 }
 
 .heart{
 
-display:inline-block;
+    display:inline-block;
 
-animation:pulse 1.6s infinite;
-
+    animation:pulse 1.6s infinite;
 }
 
 @keyframes pulse{
 
-0%{
-transform:scale(1);
-}
+    0%{
+        transform:scale(1);
+    }
 
-50%{
-transform:scale(1.2);
-}
+    50%{
+        transform:scale(1.2);
+    }
 
-100%{
-transform:scale(1);
-}
-
+    100%{
+        transform:scale(1);
+    }
 }
 
 @media (max-width:900px){
 
-.links{
+    .links{
+        grid-template-columns:1fr;
+    }
 
-grid-template-columns:1fr;
+    .track-btn{
+        min-height:180px;
+    }
 
-}
+    .header-card{
+        padding:35px 25px;
+    }
 
-.track-btn{
-
-min-height:180px;
-
-}
-
-.header-card{
-
-padding:35px 25px;
-
-}
-
-.info{
-
-font-size:1rem;
-
-}
-
+    .info{
+        font-size:1rem;
+    }
 }
 
 </style>
 
 </head>
-
 <body>
 
 <div class="container">
 
-<div class="header-card">
+    <div class="header-card">
 
-<div class="title">
-🚢 CUNO Essberger
-</div>
+        <div class="title">
+            🚢 CUNO Essberger
+        </div>
 
-<button
-class="copy-btn"
-onclick="copyName()">
-📋 Namen kopieren
-</button>
+        <button
+            class="copy-btn"
+            onclick="copyName()">
+            📋 Namen kopieren
+        </button>
 
-<div class="info">
-Nutze einen der folgenden Buttons, um die aktuellen Schiffsdaten der
-CUNO Essberger direkt auf den offiziellen Tracking-Webseiten aufzurufen.
-</div>
+        <div class="info">
+            Nutze einen der folgenden Buttons, um die aktuellen Schiffsdaten der CUNO Essberger direkt auf den offiziellen Tracking-Webseiten aufzurufen.
+        </div>
 
-</div>
+    </div>
 
-<div class="links">
+    <div class="links">
 
-<a
-class="track-btn marine"
-href="https://www.marinetraffic.com/en/ais/details/ships/shipid:5627050"
-target="_blank"
-rel="noopener noreferrer">
+        <a
+        class="track-btn marine"
+        href="https://www.marinetraffic.com/en/ais/details/ships/shipid:5627050"
+        target="_blank"
+        rel="noopener noreferrer">
 
-<div class="icon">🌍</div>
+            <div class="icon">🌍</div>
 
-MarineTraffic
+            MarineTraffic
 
-</a>
+        </a>
 
-<a
-class="track-btn vessel"
-href="https://www.vesselfinder.com/vessels/details/9504190"
-target="_blank"
-rel="noopener noreferrer">
+        <a
+        class="track-btn vessel"
+        href="https://www.vesselfinder.com/vessels/details/9504190"
+        target="_blank"
+        rel="noopener noreferrer">
 
-<div class="icon">🚢</div>
+            <div class="icon">🚢</div>
 
-VesselFinder
+            VesselFinder
 
-</a>
+        </a>
 
-<a
-class="track-btn live"
-href="https://marinetraffic.live/vessels/cuno-essberger-position/255801260/"
-target="_blank"
-rel="noopener noreferrer">
+        <a
+        class="track-btn live"
+        href="https://marinetraffic.live/vessels/cuno-essberger-position/255801260/"
+        target="_blank"
+        rel="noopener noreferrer">
 
-<div class="icon">📡</div>
+            <div class="icon">📡</div>
 
-MarineTraffic Live
+            MarineTraffic Live
 
-</a>
+        </a>
 
-</div>
+    </div>
 
-<div class="footer">
+    <div class="footer">
+        Made with
+        <span class="heart">❤️</span>
+        by
 
-Made with
-<span class="heart">❤️</span>
-by
+        https://www.instagram.com/thesimonfischer/
+            Simon Fischer
+        </a>
 
-<url> https://www.instagram.com/thesimonfischer/</url>
-
-Simon Fischer
-
-</a>
-
-</div>
+    </div>
 
 </div>
 
@@ -425,293 +359,20 @@ Simon Fischer
 
 function copyName(){
 
-navigator.clipboard.writeText("CUNO Essberger");
+    navigator.clipboard.writeText("CUNO Essberger");
 
-const btn =
-document.querySelector(".copy-btn");
+    const btn =
+    document.querySelector(".copy-btn");
 
-btn.innerHTML =
-"✅ Kopiert!";
+    btn.innerHTML =
+    "✅ Kopiert!";
 
-setTimeout(() => {
+    setTimeout(() => {
 
-btn.innerHTML =
-"📋 Namen kopieren";
+        btn.innerHTML =
+        "📋 Namen kopieren";
 
-},2000);
-
-}
-
-</script>
-
-</body>
-</html>-webkit-backdrop-filter:blur(15px);
-border-radius:30px;
-padding:40px;
-text-align:center;
-box-shadow:0 20px 50px rgba(0,0,0,.25);
-margin-bottom:40px;
-}
-
-.title{
-font-size:clamp(2rem,5vw,4rem);
-font-weight:700;
-margin-bottom:25px;
-}
-
-.copy-btn{
-border:none;
-background:#0ea5e9;
-color:white;
-padding:14px 28px;
-border-radius:16px;
-font-size:1rem;
-cursor:pointer;
-font-weight:600;
-transition:.3s;
-}
-
-.copy-btn:hover{
-background:#0284c7;
-transform:translateY(-3px);
-}
-
-.info{
-margin-top:25px;
-font-size:1.05rem;
-line-height:1.5;
-opacity:.9;
-}
-
-.links{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:25px;
-}
-
-.track-btn{
-display:flex;
-flex-direction:column;
-justify-content:center;
-align-items:center;
-text-decoration:none;
-color:white;
-font-size:1.25rem;
-font-weight:700;
-padding:45px 20px;
-border-radius:30px;
-position:relative;
-overflow:hidden;
-transition:.35s;
-box-shadow:0 15px 40px rgba(0,0,0,.25);
-min-height:220px;
-}
-
-.track-btn:hover{
-transform:translateY(-10px) scale(1.02);
-}
-
-.track-btn::before{
-content:"";
-position:absolute;
-top:0;
-left:-100%;
-width:100%;
-height:100%;
-background:
-linear-gradient(
-90deg,
-transparent,
-rgba(255,255,255,.15),
-transparent
-);
-transition:.8s;
-}
-
-.track-btn:hover::before{
-left:100%;
-}
-
-.track-btn .icon{
-font-size:2.3rem;
-margin-bottom:20px;
-}
-
-.marine{
-background:
-linear-gradient(
-135deg,
-#ff6b00,
-#c2410c
-);
-}
-
-.vessel{
-background:
-linear-gradient(
-135deg,
-#3466ff,
-#1e3a8a
-);
-}
-
-.live{
-background:
-linear-gradient(
-135deg,
-#22c55e,
-#166534
-);
-}
-
-.footer{
-margin-top:50px;
-text-align:center;
-font-size:1rem;
-color:#dbeafe;
-}
-
-.footer a{
-color:#38bdf8;
-text-decoration:none;
-font-weight:700;
-transition:.3s;
-}
-
-.footer a:hover{
-color:#7dd3fc;
-}
-
-.heart{
-display:inline-block;
-animation:pulse 1.6s infinite;
-}
-
-@keyframes pulse{
-
-0%{
-transform:scale(1);
-}
-
-50%{
-transform:scale(1.25);
-}
-
-100%{
-transform:scale(1);
-}
-
-}
-
-@media (max-width:900px){
-
-.links{
-grid-template-columns:1fr;
-}
-
-.track-btn{
-min-height:180px;
-}
-
-.header-card{
-padding:30px 20px;
-}
-
-}
-
-</style>
-</head>
-
-<body>
-
-<div class="container">
-
-<div class="header-card">
-
-<div class="title">
-🚢 CUNO Essberger
-</div>
-
-<button class="copy-btn" onclick="copyName()">
-📋 Namen kopieren
-</button>
-
-<div class="info">
-Nutze einen der folgenden Buttons, um die aktuellen Schiffsdaten der
-CUNO Essberger direkt auf den offiziellen Tracking-Webseiten aufzurufen.
-</div>
-
-</div>
-
-<div class="links">
-
-<a class="track-btn marine"
-href="https://www.marinetraffic.com/en/ais/details/ships/shipid:5627050"
-target="_blank"
-rel="noopener noreferrer">
-
-<div class="icon">🌍</div>
-
-MarineTraffic
-
-</a>
-
-<a class="track-btn vessel"
-href="https://www.vesselfinder.com/vessels/details/9504190"
-target="_blank"
-rel="noopener noreferrer">
-
-<div class="icon">🚢</div>
-
-VesselFinder
-
-</a>
-
-<a class="track-btn live"
-href="https://marinetraffic.live/vessels/cuno-essberger-position/255801260/"
-target="_blank"
-rel="noopener noreferrer">
-
-<div class="icon">📡</div>
-
-MarineTraffic Live
-
-</a>
-
-</div>
-
-<footer>
-
-Made with ❤️ by
-
-<a
-class="footer-link"
-href="https://www.instagram.com/thesimonfischer"
-target="_blank">
-
-© Simon Fischer
-
-</a>
-
-</footer>
-
-</div>
-
-<script>
-
-function copyName(){
-
-navigator.clipboard.writeText("CUNO Essberger");
-
-const button=document.querySelector(".copy-btn");
-
-button.innerHTML="✅ Kopiert!";
-
-setTimeout(() => {
-
-button.innerHTML="📋 Namen kopieren";
-
-},2000);
+    },2000);
 
 }
 
