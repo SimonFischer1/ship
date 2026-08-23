@@ -1,8 +1,13 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<meta name="theme-color" content="#102944">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
 <title>CUNO Essberger</title>
 
@@ -12,29 +17,435 @@
 margin:0;
 padding:0;
 box-sizing:border-box;
-font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+
+html{
+height:100%;
+background:#102944;
+overflow-x:hidden;
 }
 
 body{
 min-height:100vh;
+min-height:100dvh;
+
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+
 background:
-radial-gradient(circle at top,#163865,#0f2744 40%,#102944 100%);
+radial-gradient(
+circle at top,
+#163865,
+#0f2744 40%,
+#102944 100%
+);
+
 color:white;
-display:flex;
-justify-content:center;
-align-items:center;
-padding:25px;
+
+overflow-x:hidden;
+
+padding:
+max(25px, env(safe-area-inset-top))
+25px
+max(25px, env(safe-area-inset-bottom))
+25px;
+
 }
 
 .container{
 width:100%;
 max-width:1100px;
+margin:0 auto;
 }
 
 .header-card{
-background:rgba(255,255,255,0.06);
-backdrop-filter:blur(15px);
--webkit-backdrop-filter:blur(15px);
+
+background:rgba(255,255,255,0.08);
+
+backdrop-filter:blur(12px);
+-webkit-backdrop-filter:blur(12px);
+
+border-radius:35px;
+
+padding:50px 40px;
+
+text-align:center;
+
+box-shadow:
+0 20px 60px rgba(0,0,0,.25);
+
+margin-bottom:40px;
+
+}
+
+.title{
+
+font-size:clamp(2.4rem,6vw,4.5rem);
+
+font-weight:700;
+
+line-height:1.15;
+
+margin-bottom:25px;
+
+}
+
+.copy-btn{
+
+border:none;
+
+background:#1ea9eb;
+
+color:white;
+
+padding:15px 32px;
+
+border-radius:18px;
+
+font-size:1rem;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.copy-btn:hover{
+
+background:#0c98db;
+
+transform:translateY(-3px);
+
+}
+
+.info{
+
+margin-top:30px;
+
+font-size:1.15rem;
+
+line-height:1.6;
+
+opacity:.95;
+
+}
+
+.links{
+
+display:grid;
+
+grid-template-columns:repeat(3,1fr);
+
+gap:25px;
+
+}
+
+.track-btn{
+
+min-height:220px;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+text-decoration:none;
+
+color:white;
+
+font-size:1.2rem;
+
+font-weight:700;
+
+border-radius:35px;
+
+position:relative;
+
+overflow:hidden;
+
+transition:.35s;
+
+box-shadow:
+0 15px 50px rgba(0,0,0,.25);
+
+}
+
+.track-btn:hover{
+
+transform:
+translateY(-10px)
+scale(1.02);
+
+}
+
+.track-btn::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+left:-100%;
+
+width:100%;
+height:100%;
+
+background:
+linear-gradient(
+90deg,
+transparent,
+rgba(255,255,255,.15),
+transparent
+);
+
+transition:.8s;
+
+}
+
+.track-btn:hover::before{
+left:100%;
+}
+
+.icon{
+
+font-size:3rem;
+
+margin-bottom:25px;
+
+}
+
+.marine{
+
+background:
+linear-gradient(
+135deg,
+#ff6a00,
+#d9480f
+);
+
+}
+
+.vessel{
+
+background:
+linear-gradient(
+135deg,
+#4169ff,
+#2543b8
+);
+
+}
+
+.live{
+
+background:
+linear-gradient(
+135deg,
+#25c75a,
+#179147
+);
+
+}
+
+.footer{
+
+margin-top:45px;
+
+text-align:center;
+
+font-size:1rem;
+
+color:white;
+
+padding-bottom:10px;
+
+}
+
+.footer-link{
+
+color:#ff6b4a;
+
+text-decoration:none;
+
+font-weight:600;
+
+transition:.25s ease;
+
+}
+
+.footer-link:hover{
+
+color:#ff904d;
+
+text-shadow:
+0 0 15px rgba(255,144,77,.7);
+
+}
+
+.heart{
+
+display:inline-block;
+
+animation:pulse 1.6s infinite;
+
+}
+
+@keyframes pulse{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.2);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+@media (max-width:900px){
+
+.links{
+
+grid-template-columns:1fr;
+
+}
+
+.track-btn{
+
+min-height:180px;
+
+}
+
+.header-card{
+
+padding:35px 25px;
+
+}
+
+.info{
+
+font-size:1rem;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header-card">
+
+<div class="title">
+🚢 CUNO Essberger
+</div>
+
+<button
+class="copy-btn"
+onclick="copyName()">
+📋 Namen kopieren
+</button>
+
+<div class="info">
+Nutze einen der folgenden Buttons, um die aktuellen Schiffsdaten der
+CUNO Essberger direkt auf den offiziellen Tracking-Webseiten aufzurufen.
+</div>
+
+</div>
+
+<div class="links">
+
+<a
+class="track-btn marine"
+href="https://www.marinetraffic.com/en/ais/details/ships/shipid:5627050"
+target="_blank"
+rel="noopener noreferrer">
+
+<div class="icon">🌍</div>
+
+MarineTraffic
+
+</a>
+
+<a
+class="track-btn vessel"
+href="https://www.vesselfinder.com/vessels/details/9504190"
+target="_blank"
+rel="noopener noreferrer">
+
+<div class="icon">🚢</div>
+
+VesselFinder
+
+</a>
+
+<a
+class="track-btn live"
+href="https://marinetraffic.live/vessels/cuno-essberger-position/255801260/"
+target="_blank"
+rel="noopener noreferrer">
+
+<div class="icon">📡</div>
+
+MarineTraffic Live
+
+</a>
+
+</div>
+
+<div class="footer">
+
+Made with
+<span class="heart">❤️</span>
+by
+
+<url> https://www.instagram.com/thesimonfischer/</url>
+
+Simon Fischer
+
+</a>
+
+</div>
+
+</div>
+
+<script>
+
+function copyName(){
+
+navigator.clipboard.writeText("CUNO Essberger");
+
+const btn =
+document.querySelector(".copy-btn");
+
+btn.innerHTML =
+"✅ Kopiert!";
+
+setTimeout(() => {
+
+btn.innerHTML =
+"📋 Namen kopieren";
+
+},2000);
+
+}
+
+</script>
+
+</body>
+</html>-webkit-backdrop-filter:blur(15px);
 border-radius:30px;
 padding:40px;
 text-align:center;
