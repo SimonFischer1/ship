@@ -50,18 +50,6 @@ main{max-width:680px;margin:0 auto;padding:8px 18px 40px}
 .daten{background:var(--nacht);color:var(--weiss);border-radius:28px;padding:22px 26px;
   font-size:1.15rem;line-height:1.7;margin-top:30px}
 .daten b{color:var(--sonne)}
-.reise{margin-top:24px}
-.timer{background:var(--nacht);color:var(--weiss);border:4px solid var(--sonne);border-radius:28px;padding:22px;margin-bottom:20px}
-.timer h2,.reise h2{font-size:clamp(1.5rem,6vw,2rem);line-height:1.2;margin-bottom:10px}
-.timer-zahl{font-size:clamp(2rem,9vw,3rem);font-weight:900;color:var(--sonne);font-variant-numeric:tabular-nums}
-.timer p,.reise p{font-size:1rem;line-height:1.55;margin-top:8px}
-.zeitliste{list-style:none;padding:0;margin:0}
-.zeitliste li{position:relative;padding:0 0 20px 34px;border-left:4px solid var(--meer);font-size:1.05rem;line-height:1.5}
-.zeitliste li:last-child{padding-bottom:0;border-left-color:transparent}
-.zeitliste li:before{content:"";position:absolute;left:-9px;top:3px;width:14px;height:14px;border:3px solid var(--weiss);border-radius:50%;background:var(--rot)}
-.zeitliste time{display:block;color:var(--tief);font-weight:900}
-.zeitliste strong{display:block;font-size:1.15rem}
-.reisehinweis{background:var(--weiss);border-left:6px solid var(--sonne);border-radius:12px;padding:14px 16px}
 footer{text-align:center;padding:0 20px 36px;font-size:1.05rem;font-weight:600}
 </style>
 </head>
@@ -113,24 +101,6 @@ footer{text-align:center;padding:0 20px 36px;font-size:1.05rem;font-weight:600}
     IMO-Nummer: <b>9212486</b><br>
     MMSI: <b>255805754</b>
   </div>
-
-  <section class="reise" aria-labelledby="reise-titel">
-    <div class="timer">
-      <h2>Dein 90-Tage-Timer</h2>
-      <div class="timer-zahl" id="timer-zahl">Wird geladen …</div>
-      <p id="timer-status">Start: Sonntag, 20. Dezember 2026, 00:00 Uhr MEZ. Ende: Samstag, 20. März 2027, 00:00 Uhr MEZ.</p>
-    </div>
-    <h2 id="reise-titel">Reiseverlauf &amp; Historie</h2>
-    <p>Deine geplante Anreise zur Patricia Essberger – alle Flugzeiten sind Ortszeiten. Von Bremen bis Cork sind es inklusive Umstieg insgesamt 6 Stunden 50 Minuten.</p>
-    <ol class="zeitliste">
-      <li><time datetime="2026-12-20T10:50:00+01:00">Sonntag, 20.12.2026 · 10:50 Uhr</time><strong>Abflug Bremen (BRE)</strong>KLM KL 1762 nach Amsterdam · Flugzeit 1 Stunde.</li>
-      <li><time datetime="2026-12-20T11:50:00+01:00">20.12.2026 · 11:50 Uhr</time><strong>Ankunft Amsterdam (AMS)</strong>Umstieg für 4 Stunden 5 Minuten; der Anschlussflug geht um 15:55 Uhr.</li>
-      <li><time datetime="2026-12-20T15:55:00+01:00">20.12.2026 · 15:55 Uhr</time><strong>Abflug Amsterdam (AMS)</strong>KLM KL 1129 nach Cork · Flugzeit 1 Stunde 45 Minuten.</li>
-      <li><time datetime="2026-12-20T16:40:00Z">20.12.2026 · 16:40 Uhr</time><strong>Landung Cork (ORK)</strong>Danach geht es mit dem Taxi weiter nach Foynes.</li>
-      <li><time>Nach der Ankunft in Cork</time><strong>Taxi nach Foynes &amp; an Bord gehen</strong>Fahr- und Einschiffungszeiten sind noch nicht angegeben.</li>
-    </ol>
-    <p class="reisehinweis">Der Timer startet wie gewünscht am Sonntag um 00:00 Uhr MEZ. Die genaue Ankunft in Foynes und Einschiffungszeit fehlen noch; der Timer läuft daher unabhängig davon ab dem 20.12.</p>
-  </section>
 </main>
 
 <footer>Mit ❤️ von Simon</footer>
@@ -266,35 +236,6 @@ function loop(now){requestAnimationFrame(loop);var t=(now-t0)/1000;
   for(var i=0;i<fp.count;i++){var u=(fx[i]+2)/4;fp.setZ(i,Math.sin(fx[i]*2.2-t*4)*.25*u);}fp.needsUpdate=true;}
  ren.render(scene,cam);}
 requestAnimationFrame(loop);
-})();
-</script>
-<script>
-(function(){
-  var start=Date.parse('2026-12-19T23:00:00Z');
-  var end=Date.parse('2027-03-19T23:00:00Z');
-  var number=document.getElementById('timer-zahl');
-  var status=document.getElementById('timer-status');
-  var day=86400000;
-  function update(){
-    var now=Date.now(), target=now<start?start:end, remaining=Math.max(0,target-now);
-    if(now<start){
-      var untilStart=Math.floor(remaining/day), hoursToStart=Math.floor((remaining%day)/3600000);
-      number.textContent=untilStart+' '+(untilStart===1?'Tag':'Tage')+' · '+hoursToStart+' Std. bis zum Start';
-      return;
-    }
-    if(now>=end){
-      number.textContent='90 Tage geschafft!';
-      status.textContent='Der 90-Tage-Zeitraum endete am 20. März 2027 um 00:00 Uhr MEZ.';
-      return;
-    }
-    var days=Math.floor(remaining/day);
-    var hours=Math.floor((remaining%day)/3600000);
-    var minutes=Math.floor((remaining%3600000)/60000);
-    var seconds=Math.floor((remaining%60000)/1000);
-    number.textContent=days+' Tage · '+hours+' Std. · '+minutes+' Min. · '+seconds+' Sek.';
-  }
-  update();
-  window.setInterval(update,1000);
 })();
 </script>
 </body>
